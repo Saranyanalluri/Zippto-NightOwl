@@ -1,0 +1,50 @@
+# Authorized local inputs, prepared submission and generated data
+/.p14-git/
+/zippto_night_owl*/
+/processed/
+/submission/
+/Core requirements.txt
+/The 12 business questions.txt
+/assets/
+/reports/*
+!/reports/CFO_MEMO.md
+!/reports/EXPERIMENT_READOUT.md
+!/reports/experiment_balance.csv
+!/reports/experiment_metrics.csv
+!/reports/FINAL_VALIDATION.md
+!/reports/final_validation.json
+!/reports/dashboard_screenshots/
+/reports/dashboard_screenshots/*
+!/reports/dashboard_screenshots/01_executive.png
+!/reports/dashboard_screenshots/04_retention.png
+/docs/SUBMISSION_INDEX.md
+/docs/AI_JUDGMENT.md
+/docs/CLEANING_POLICY.md
+/docs/IMPLEMENTATION_PLAN.md
+/docs/REQUIREMENTS.md
+/docs/RETENTION_METHODOLOGY.md
+/docs/VISUAL_DESIGN_SYSTEM.md
+
+# Local environments, credentials, caches and transient files
+.env
+.env.*
+credentials.json
+secrets.toml
+*.pem
+*.key
+*.pfx
+*.p12
+.venv/
+venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.sqlite*
+*.db
+*.parquet
+*.zip
+*.tmp
+*.bak
+*.log
+.*-stage-*/

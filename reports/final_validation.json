@@ -1,0 +1,119 @@
+{
+  "integrity": {
+    "sources": {
+      "Core requirements.txt": "914cd68ca352758986d7b1157370ecd6d304b4e741b7eeecd52710d6a93b1795",
+      "README.md": "a26302af0458a483b89f3dcfd8d970adb097de0d5f43f3168236ec2bae2c2107",
+      "The 12 business questions.txt": "d82fa3abc1d4f824a0900dc247b4dca7cb531c9a826e80f3b9a6787160510686",
+      "cost_rider_by_hour.csv": "4f8ba6517b8b0ee5b9c973fd2251528237cc6de68f49ccd79a35f2b010ec9340",
+      "cost_sheet.json": "fc6edd8559a59e517c8d1db386a632f9e3e6b2519b9c3c671a541ebe90a920e7",
+      "customers.csv": "27f8a912c85715843d158ba13d9fd1bff4f69c5de262e88b216a5da3da02323a",
+      "experiment_assignment.csv": "93f293de82d980d78f0d2a9793a25604db3c3939819ba5575467c3433e50a721",
+      "orders.csv": "edc4f4fe34450a0651fdc2e34a60a2aca5d440c7de36e5461391f58b191b643a",
+      "questions.md": "182127572eda790da460d73f006decd3d777f2bfa7633bf92853fa56c13bb916",
+      "riders.csv": "08f1467ad0ae74ebe0b993a83b5646badde1343a4dbf73bbf1af531f36f2bfa9",
+      "stores.csv": "1cb786716e2d85a68eefa7f1b2af90df827f821b33f6dbe6423703759534adfc"
+    },
+    "protected": {
+      "processed/financial.sqlite": "369ada7163322696cb25a92bd32d5c11a945a1b9bc14930a30ac706661c2a567",
+      "processed/night_owl.sqlite": "a5bff04239463d09312b61e1b80aa65a679139359920f99164269487720d1efd",
+      "processed/questions.sqlite": "b5a0651a08ca03b38c85436ad23ab2f9da28ae96fea6f70af4778dda71ab9538",
+      "reports/answer_table.json": "13ee46e1cca2977c70903eca2e110f5f68b597d30940f6944e0775a835c7bffe",
+      "reports/answer_table.csv": "f57d828411b5ed62831a2885f6dc7db42da048c86b47647b06c4e3a620da56c6",
+      "reports/ANSWER_TABLE.md": "074c448f08848719974d9c20a522eac4d0a32e4b35a5a3330a87b12428a0aad5",
+      "reports/verification_results.json": "46aaafb33b412035a55c06606384832248dda1dc30173d8708eb7b38a5135176",
+      "reports/financial_reconciliation.json": "bdda42f6d8ecb9065749c9cb75083140ef99cc68fd68fce6242d236e6842e481",
+      "reports/experiment_results.json": "94eee85dc8ebbdc24514cc154b68ce9a36f0dd4792a5bdd69118a37a271a6b40",
+      "reports/retention_results.json": "41e0710d5103084733049cf8f9876520ea303ca01b718deabeb3e2a4f5860d86",
+      "reports/profitability_results.json": "9496452cccf6684dd5f1fc5b181da4b7b5f1aa488734008c7cee2685194e8c6c",
+      "sql/01_delivered_orders.sql": "46abcc39a42c47a999f44408d1b89082400d7480a5b2d67670b02c3455fb058d",
+      "sql/02_city_net_gmv.sql": "203e0fd9b692ceb223e7b890361ee1dc59f6d0e305c2d66f70593374373330bc",
+      "sql/03_night_order_share.sql": "e95fae1a63a7e71078cb2b88c5f9fe29d5cd37a033cd3779672d7b82eddc630d",
+      "sql/04_average_order_value.sql": "21bcb9cf18554e77986d9dcf9ba2ab66da71a0d1ee707afc49a863645bb49541",
+      "sql/05_on_time_delivery.sql": "2b697fd0cb9596d989c34c42391b91d6075ac01d4c278a9e4976892bfe09a3e5",
+      "sql/06_contribution_margin.sql": "122a00fb09edc160200343bd1a5a066157c70d47496a05f61d6fe19ddcc1189b",
+      "sql/07_worst_city.sql": "05b9b77ee10f764e706ccee44f2bedf1f409d7257f691ccd3818e8aa0f5eebaa",
+      "sql/08_night_repeat_rate.sql": "d06c122c3a6d4bb98c30f863ef311c4bf0ee1136f6ccc16dbeb049ab6f2e2e6f",
+      "sql/09_refund_rate.sql": "20ec1cf8e46cb843149fe680d2f235e19814330496a975c549f93781cb7eb72e",
+      "sql/10_duplicate_rows.sql": "44fdb7c45438d9ee8f167808041adf6bc6341d77f34191b3a780b49ee0b4202d",
+      "sql/11_utc_timestamps.sql": "311192dea94449fe6eb689be233746eeb4f69eec92e73176ae268879cb50863e",
+      "sql/12_experiment_lift.sql": "dc2103222748d207bfa8954d66e2d544bbf30d2bc4d7bb77ffa351cbd78cdf95"
+    }
+  },
+  "isolated_runs": 2,
+  "outputs_matched": 81,
+  "verification": {
+    "answer_rows": 25,
+    "detected_mutations": 19,
+    "matched_answer_rows": 25,
+    "matched_prior_checks": 69,
+    "matched_questions": 12,
+    "mutations": 19,
+    "prior_checks": 69
+  },
+  "seconds": 432.3,
+  "phase": "P12",
+  "status": "accepted_local",
+  "tests": {
+    "passed": 118,
+    "failed": 0,
+    "runs": 1,
+    "seconds": 317.56
+  },
+  "dashboard": {
+    "pages_passed": 6,
+    "viewport": [
+      1440,
+      1000
+    ],
+    "scenario_controls_passed": 8,
+    "downloads_passed": 3,
+    "empty_selection_passed": true,
+    "external_http_requests": 0,
+    "filter_reset_passed": true,
+    "date_range_tested_in_regression": true,
+    "sample_fixed_store": "SBEN01",
+    "sample_eligible_nights": 56,
+    "sample_fixed_inr": 128800,
+    "full_night_fixed_inr": 2060800,
+    "full_eligible_store_nights": 896,
+    "seconds": 41.61,
+    "published_screenshots": 6
+  },
+  "submission": {
+    "mandatory_covered": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7"
+    ],
+    "memo_pages": 1,
+    "memo_size": "A4",
+    "chart_html_exports": 24,
+    "chart_png_exports": 6,
+    "memo_claims_reconciled": true,
+    "ai_judgment_evidence_reviewed": true
+  },
+  "hygiene": {
+    "required_pins_passed": 7,
+    "project_dependency_distributions_passed": 42,
+    "global_conflict_outside_project": "azure-iot-device 2.14.0 requires paho-mqtt <2.0.0; installed paho-mqtt is 2.1.0",
+    "secret_pattern_matches": 0,
+    "sensitive_credential_filename_matches": 0,
+    "direct_contact_patterns_in_source_csvs": 0,
+    "linkable_customer_and_rider_ids": true,
+    "confirmed_redistribution_grant": false,
+    "published": false,
+    "exact_duplicate_files_at_or_above_1_mib": 0,
+    "removed_bytecode_files": 10
+  },
+  "corrections": [
+    "Removed historical machine-specific interpreter path from development log",
+    "Removed generated Python bytecode caches",
+    "Added empty-state and fixed-cost CSV assertions to the browser validation harness",
+    "Recorded the supplied data redistribution status in release documentation"
+  ],
+  "blockers": []
+}

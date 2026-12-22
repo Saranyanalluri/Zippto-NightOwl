@@ -1,0 +1,8 @@
+numpy==2.4.6
+pandas==2.3.3
+plotly==7.2.0
+pyarrow==26.0.1
+pytest==8.2.0
+scipy==1.15.3
+streamlit==1.68.0
+# SQLite 3.49.1 is bundled with the current Python 3.12.10 build.

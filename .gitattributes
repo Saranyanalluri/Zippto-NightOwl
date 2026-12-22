@@ -1,0 +1,5 @@
+# These release inputs participate in exact-byte SHA-256 checks.
+/sql/*.sql -text
+/reports/final_validation.json -text
+/reports/experiment_metrics.csv -text
+/reports/experiment_balance.csv -text

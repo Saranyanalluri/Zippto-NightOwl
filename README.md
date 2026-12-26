@@ -1,11 +1,13 @@
 # Zippto Night Owl
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)](#quick-start)
-[![Streamlit dashboard](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B)](#dashboard)
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Open%20in%20Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://zippto-nightowl-wvte6ebe8u8qco4qlwohcd.streamlit.app/)
 
 An overnight-delivery profitability study that combines order-level unit economics, a free-delivery experiment, customer retention and a local decision simulator.
 
 **India AI Open 2026 · Round 2 · Data Analyst (GenAI) Build**
+
+**Status · Completed and deployed.** The [live dashboard](https://zippto-nightowl-wvte6ebe8u8qco4qlwohcd.streamlit.app/) uses the public aggregate build. The full analysis and submission documents are retained for authorized review.
 
 ## Contents
 
@@ -34,15 +36,24 @@ Zippto needed to decide whether to expand overnight delivery, change its economi
 
 ## Dashboard
 
-**Executive Overview** compares night and day performance, shows how costs translate into contribution and ranks cities.
+The [live dashboard](https://zippto-nightowl-wvte6ebe8u8qco4qlwohcd.streamlit.app/) has six pages.
+
+| Page | What you can review |
+| --- | --- |
+| Executive Overview | Night and day KPIs, the contribution waterfall and the city profitability ranking. |
+| Operations | Delivery volume, GMV, on-time delivery and contribution by city, complete IST week and daypart. Download city-week aggregates. |
+| Experiment | Free-delivery lift, confidence intervals and incremental economics on the original assignment population. |
+| Customer Retention | Pooled weekly cohorts, complete-window repeat rates, grouped order frequency and assignment effects. |
+| Decision Simulator | Compare the observed baseline with hypothetical changes to volume, basket value, costs, fees, demand response and refund treatment. |
+| Verified Answers and Data Quality | All 12 verified answers with summarized headings, expandable SQL, the cleaning waterfall and independent verification counts. Download the aggregate answers as CSV. |
+
+**Public filtering limits.** Operations allows either city, complete-week and daypart filters, or a network-hour view over the full launch window. Hourly contribution excludes fixed overhead. Store and calendar-day detail, partial weeks, experiment-group filtering in Operations, filtered buyer repeat and per-event time-to-repeat steps remain in the authorized local version. [Public dashboard scope](docs/PUBLIC_DASHBOARD.md)
 
 [![Executive Overview showing night and day KPIs and contribution](reports/dashboard_screenshots/01_executive.png)](reports/dashboard_screenshots/01_executive.png)
 
-**Customer Retention** shows the distribution of repeat night orders, weekly cohorts and outcomes by assignment group.
-
 [![Customer Retention showing night-order frequency and cohort retention](reports/dashboard_screenshots/04_retention.png)](reports/dashboard_screenshots/04_retention.png)
 
-The four other pages cover **Operations** (city-to-store drill-down and CSV exports), **Experiment** (lift, uncertainty and incremental economics), **Decision Simulator** (interactive cost and demand assumptions), and **Verified Answers and Data Quality** (expandable SQL, cleaning reconciliation and answer download). [Dashboard guide](docs/DASHBOARD_GUIDE.md)
+The screenshots come from the verified local build. [Authorized dashboard guide](docs/DASHBOARD_GUIDE.md)
 
 ## Architecture and workflow
 
@@ -102,7 +113,9 @@ In **Decision Simulator**, vary volume, basket value, rider and fixed costs, del
 
 | Path | Contents |
 | --- | --- |
-| [`app.py`](app.py) | Six-page Streamlit app |
+| [`app.py`](app.py) | Full dashboard for authorized local data |
+| [`streamlit_public.py`](streamlit_public.py) | Public aggregate dashboard and deployment entry point |
+| [`public_data/dashboard.json`](public_data/dashboard.json) | Reviewed aggregate inputs for the public entry point |
 | [`scripts/`](scripts/) | Auditing, data preparation, analytics, dashboard helpers and independent verification |
 | [`sql/`](sql/) | Executable queries for the 12 official answers |
 | [`tests/`](tests/) | Synthetic fixtures and dataset-backed integration tests |
@@ -114,18 +127,18 @@ In **Decision Simulator**, vary volume, basket value, rider and fixed costs, del
 
 ### Public aggregate dashboard
 
-The public dashboard launches from a checkout with the prepared public bundle and without organizer files. It includes six pages, city/week/daypart filters and a separate network-hour view. Store detail, partial weeks, filtered repeat and time-to-repeat event steps remain local. [Public dashboard scope and deployment](docs/PUBLIC_DASHBOARD.md)
+From the repository root with Python 3.12, install the pinned dependencies and run the public entry point. The bundled aggregates are sufficient for startup. [Public dashboard scope and deployment](docs/PUBLIC_DASHBOARD.md)
 
 ```powershell
 python -m pip install -r requirements.txt
 python -m streamlit run streamlit_public.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-### Authorized local analysis
+### Authorized local dashboard and analysis
 
 1. Obtain the authorized **Zippto Night Owl v1.1** dataset from the India AI Open organizer or your competition workspace.
 2. Put the nine original dataset files in `zippto_night_owl_v1.1/` beside `app.py`. Put `Core requirements.txt` and `The 12 business questions.txt` in the repository root. The [inventory](docs/DATASET_INVENTORY.md) lists the filenames and expected hashes.
-3. From the repository root with Python 3.12, install dependencies and run the build in order.
+3. Install the pinned dependencies and run the build commands below if the verified outputs are missing. With outputs already present, run only the final `streamlit run app.py` command. Stop the public instance first if it is using port 8501.
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -154,7 +167,8 @@ python -m scripts.verify_release
 
 | Check | Evidence |
 | --- | --- |
-| Full local regression | **118 tests passed** using authorized inputs. |
+| Original full regression | **118 tests passed** using authorized inputs. |
+| Targeted dashboard check | **13 tests passed**, comprising nine local dashboard tests from the original suite and four public dashboard tests. These checks overlap the original count. |
 | Independent raw-data verification | **12 answers**, **25 result rows** and **69 supporting checks** matched. All **19 deliberate mutations** were detected. |
 | Reproducible build | Two isolated builds matched **81 artifacts** byte for byte. |
 | Dataset-free CI | The workflow command passed **68 synthetic tests** locally on the validated baseline. A hosted pass for `aad1127` was reported. [GitHub Actions workflow runs](https://github.com/Saranyanalluri/Zippto-NightOwl/actions/workflows/synthetic-tests.yml) |
@@ -163,7 +177,7 @@ python -m scripts.verify_release
 
 ## Competition deliverables
 
-The private submission covers all seven mandatory items. The repository includes reviewed aggregate evidence and the code needed to regenerate locally generated deliverables.
+The competition submission includes a **13-page final report**, all **12 verified business answers** with an executable SQL appendix, and a **one-page CFO memo**. The report and original answer pack are supplied through the authorized competition channel. The repository includes reviewed aggregate evidence and reproduction code.
 
 - **Data quality and unit economics** · regenerate the full audit locally and review the [financial methodology](docs/FINANCIAL_METHODOLOGY.md).
 - **SQL answers and experiment** · [12 query files](sql/) and the [experiment readout](reports/EXPERIMENT_READOUT.md). The build regenerates the official answer table.

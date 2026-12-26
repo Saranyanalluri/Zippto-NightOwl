@@ -221,7 +221,7 @@ def experimental(p6):
                 height=550, left=100)
 
 
-def customers(p7):
+def customers(p7, *, include_km=True):
     behaviour = p7["behaviour"]
     frequencies = behaviour["night_orders_per_customer"]
     counts = [row["customers"] for row in frequencies]
@@ -229,6 +229,8 @@ def customers(p7):
                            text=[f"{n:,}" if n >= 100 else "" for n in counts], textposition="outside",
                            hovertemplate="%{x} orders: %{y:,} buyers<extra></extra>"))
     fig.update_xaxes(title_text="Delivered night orders per observed night buyer", dtick=1, showgrid=False)
+    if not include_km:
+        fig.update_xaxes(type="category")
     fig.update_yaxes(title_text="Night buyers", range=style.numeric_bar_range(counts))
     yield chart("night-order-frequency", "Customer behaviour", "observed", "Most night buyers placed two or more orders",
                 f"Population is the {behaviour['unique_night_customers']:,} customers with at least one night order. Frequencies include the full observed study window.",
@@ -268,6 +270,8 @@ def customers(p7):
     yield chart("fixed-horizon-repeat", "Customer behaviour", "observed", "About four in five mature buyers repeated by day 28",
                 "Each horizon includes only buyers with complete follow-up before study end. Denominators differ across horizons. Rates are descriptive.",
                 "P7 complete-window repeat", fig)
+    if not include_km:
+        return
     km = retention["kaplan_meier"]
     steps = [row for row in sorted(km["curve"], key=lambda row: row["elapsed_seconds"]) if row["elapsed_seconds"] <= 28 * 86400]
     # Keep the reported step levels. A final display endpoint carries the last

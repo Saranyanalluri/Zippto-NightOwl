@@ -60,7 +60,7 @@ def fraction(numerator, denominator):
     return f"{numerator / denominator:.2%}" if denominator else "—"
 
 
-def executive():
+def executive(get=get):
     st.title("Executive Overview")
     st.caption("Verified launch window · 28 September–22 November 2026 IST")
     p3, p4, p8 = (get(name) for name in ("financial_reconciliation.json", "answer_table.json", "profitability_results.json"))
@@ -174,7 +174,7 @@ def operations():
         st.dataframe(hour[["ist_hour", "orders", "before_fixed_inr"]], hide_index=True, width="stretch")
 
 
-def experiment():
+def experiment(get=get):
     st.title("Experiment")
     st.caption("Verified P6 assignment population · all 42,000 users · filters unavailable for this inference")
     results = get("experiment_results.json")
@@ -189,7 +189,7 @@ def experiment():
     chosen(charts.experimental(results), {"assigned-night-order-rates", "primary-treatment-effect", "secondary-treatment-effects", "incremental-economics"}, "experiment")
 
 
-def customer_retention():
+def customer_retention(get=get, *, include_km=True):
     st.title("Customer Retention")
     st.caption("Verified P7 cohorts · original follow-up and assignment windows · filters unavailable for these estimates")
     results = get("retention_results.json")
@@ -198,7 +198,7 @@ def customer_retention():
     cards[0].metric("Night buyers", f"{values['unique_night_customers']:,}")
     cards[1].metric("Official Q8 night repeat", f"{values['repeat_rate_q8']:.2%}")
     cards[2].metric("Multi-week night buyers", f"{values['multiple_night_week_customers']:,}")
-    chosen(charts.customers(results), {"cohort-retention-heatmap", "fixed-horizon-repeat", "night-order-frequency", "time-to-second-order"}, "retention")
+    chosen(charts.customers(results, include_km=include_km), {"cohort-retention-heatmap", "fixed-horizon-repeat", "night-order-frequency", "time-to-second-order"}, "retention")
     st.subheader("Retention by assignment")
     rows = pd.DataFrame(row for row in results["experiment"] if row["scope"] == "assigned_itt")
     st.dataframe(rows[["metric", "treatment_n", "control_n", "effect", "ci_lower", "ci_upper", "holm_p_value"]],
@@ -206,7 +206,7 @@ def customer_retention():
     st.caption("Effects are probabilities except for active purchasing weeks, which are measured in weeks. Buyer-only retention is descriptive and can reflect post-assignment selection.")
 
 
-def decision_simulator():
+def decision_simulator(get=get):
     st.title("Decision Simulator")
     st.caption("Hypothetical P8 scenario replay · observed eight-week network footprint")
     p8 = get("profitability_results.json")

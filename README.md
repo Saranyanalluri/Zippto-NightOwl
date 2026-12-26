@@ -112,6 +112,17 @@ In **Decision Simulator**, vary volume, basket value, rider and fixed costs, del
 
 ## Quick start
 
+### Public aggregate dashboard
+
+The public dashboard launches from a checkout with the prepared public bundle and without organizer files. It includes six pages, city/week/daypart filters and a separate network-hour view. Store detail, partial weeks, filtered repeat and time-to-repeat event steps remain local. [Public dashboard scope and deployment](docs/PUBLIC_DASHBOARD.md)
+
+```powershell
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_public.py --server.address 127.0.0.1 --server.port 8501
+```
+
+### Authorized local analysis
+
 1. Obtain the authorized **Zippto Night Owl v1.1** dataset from the India AI Open organizer or your competition workspace.
 2. Put the nine original dataset files in `zippto_night_owl_v1.1/` beside `app.py`. Put `Core requirements.txt` and `The 12 business questions.txt` in the repository root. The [inventory](docs/DATASET_INVENTORY.md) lists the filenames and expected hashes.
 3. From the repository root with Python 3.12, install dependencies and run the build in order.

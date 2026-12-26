@@ -17,8 +17,8 @@ def operations_week(frame, basis, period):
     )
 
 
-def operations_heatmap(frame, basis, period):
-    pivot = frame.pivot(index="store_id", columns="week_start_ist", values="contribution_q4").sort_index()
+def operations_heatmap(frame, basis, period, *, location="store_id"):
+    pivot = frame.pivot(index=location, columns="week_start_ist", values="contribution_q4").sort_index()
     pivot = pivot.reindex(sorted(pivot.columns), axis=1) / 10000
     cells = [[None if pd.isna(v) else float(v) for v in row] for row in pivot.to_numpy()]
     limit = max((abs(v) for row in cells for v in row if v is not None), default=0) or 1
@@ -32,7 +32,8 @@ def operations_heatmap(frame, basis, period):
     ))
     fig.update_yaxes(autorange="reversed")
     fig.update_xaxes(title_text="Week starting Monday, IST")
-    return style.finish(fig, title=f"Store-by-week contribution {basis}", kind="observed", period=period,
+    label = "City" if location == "city" else "Store"
+    return style.finish(fig, title=f"{label}-by-week contribution {basis}", kind="observed", period=period,
                         note="Empty tiles have no selected activity or charge. Eligible store-nights with fixed charges remain in the view.",
                         height=max(430, len(pivot) * 24 + 250), left=105, right=100)
 

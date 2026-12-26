@@ -1,61 +1,70 @@
 # Zippto Night Owl
 
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)](#quick-start)
 [![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Open%20in%20Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://zippto-nightowl-wvte6ebe8u8qco4qlwohcd.streamlit.app/)
 
-An overnight-delivery profitability study that combines order-level unit economics, a free-delivery experiment, customer retention and a local decision simulator.
+**Where can Zippto make overnight delivery pay?** This project combines store-night economics, a free-delivery experiment and customer retention to identify where to run a controlled profitability pilot. The public dashboard lets reviewers inspect the evidence and stress-test the recommendation.
 
-**India AI Open 2026 · Round 2 · Data Analyst (GenAI) Build**
-
-**Status · Completed and deployed.** The [live dashboard](https://zippto-nightowl-wvte6ebe8u8qco4qlwohcd.streamlit.app/) uses the public aggregate build. The full analysis and submission documents are retained for authorized review.
-
-## Contents
-
-- [Business problem and executive summary](#business-problem-and-executive-summary)
-- [Dashboard](#dashboard)
-- [Architecture and workflow](#architecture-and-workflow)
-- [Analytical methods](#analytical-methods)
-- [City profitability and decision simulator](#city-profitability-and-decision-simulator)
-- [Stack and repository structure](#stack-and-repository-structure)
-- [Quick start](#quick-start)
-- [Reproduction and testing](#reproduction-and-testing)
-- [Competition deliverables](#competition-deliverables)
-- [Limitations and data availability](#limitations-and-data-availability)
+AccioJob India AI Open 2026 · Round 2 · Data Analyst (GenAI) Build · Completed and deployed
 
 ## Business problem and executive summary
 
-Zippto needed to decide whether to expand overnight delivery, change its economics or reduce service. The analysis measures how much demand free delivery generated, whether orders covered the cost of operating overnight and where a controlled pilot was most defensible. The post-launch window runs from 28 September through 22 November 2026 IST.
+Zippto needed to decide whether to expand overnight delivery, improve its economics or reduce service. Across **29,343 night orders**, the service lost **₹631,513.43 after fixed costs**. Free delivery raised orders per assigned user, but its financial effect remained inconclusive after adjustment. **Pilot in Bengaluru before expanding.**
 
-| Evidence | Finding | Decision implication |
+[Dashboard](#dashboard) · [Review the deliverables](#competition-deliverables) · [Run locally](#quick-start)
+
+## Key findings
+
+Post-launch results cover **28 September–22 November 2026 IST**.
+
+| Area | Verified finding | Implication |
 | --- | --- | --- |
-| Observed profitability | **−₹631,513.43** after fixed costs across **29,343** night orders. Contribution was **₹48.71 per order** before fixed costs, against **₹70.23 per order** in fixed cost. | At unchanged unit economics, break-even requires **44.18%** more night orders. |
-| Experiment estimate | Free delivery increased night orders per assigned user by **14.85%** (95% CI **10.09%–19.83%**). Estimated incremental contribution before shared fixed costs was **−₹157,497.20**, inconclusive after Holm adjustment (**p = 0.1102**). | Higher order volume does not establish a financial benefit. |
-| Observed retention | **78.80%** of night buyers with a full 28-day follow-up placed another night order. | Repeat demand supports testing a better offer. Persistence after the promotion is unknown. |
+| Profitability | Night orders earned **₹48.71 per order** before fixed costs, against **₹70.23** in fixed cost per order. The after-fixed loss averaged **₹21.52 per night order**. | At unchanged unit economics, break-even requires **44.18%** more night orders. |
+| Operational efficiency | **80.31%** of night orders arrived within the promised time, versus **66.58%** of day orders. | Track on-time delivery as a guardrail when testing rider-cost savings. The rates describe the two observed order populations. |
+| Customer retention | **78.80%** of buyers with 28 days of follow-up repeated, or **5,907 of 7,496** eligible buyers. | Night buyers returned during the study. Behaviour after the promotion is unknown. |
+| Free-delivery experiment | Night orders per assigned user rose **14.85%** (95% CI **10.09%–19.83%**). Estimated incremental contribution before shared fixed costs was **−₹157,497.20** (Holm-adjusted **p = 0.1102**). | The lift in demand is statistically significant. The estimated financial effect is inconclusive after adjustment. |
 
-**Recommendation.** Run a controlled profitability pilot in Bengaluru, improve basket value and rider economics in Mumbai, and verify avoidable costs and demand recapture before reducing service in Gurugram or Hyderabad. [CFO memo](reports/CFO_MEMO.md)
+[Financial methodology](docs/FINANCIAL_METHODOLOGY.md) · [Experiment readout](reports/EXPERIMENT_READOUT.md) · [Independent validation](reports/FINAL_VALIDATION.md)
+
+## City profitability and recommendations
+
+The volume thresholds hold realized unit economics constant under the primary contribution convention.
+
+| City | Observed night contribution | More volume to break even | Recommended action |
+| --- | ---: | ---: | --- |
+| Bengaluru | −₹17,815.72 | 3.58% | Run a four-week controlled profitability pilot. |
+| Mumbai | −₹84,421.58 | 19.60% | Test basket-value and rider-cost improvements. |
+| Gurugram | −₹265,379.95 | 106.24% | Confirm avoidable costs and likely demand recapture before reducing service. |
+| Hyderabad | −₹263,896.17 | 105.02% | Apply the same cost and recapture checks before reducing service. |
+
+For the pilot, compare after-fixed contribution per eligible store-night with a current-operations holdout. Require break-even and a positive contribution difference whose 95% confidence interval excludes zero. Guard against a decline of more than two percentage points in on-time delivery or mature seven-day repeat. [CFO memo](reports/CFO_MEMO.md)
+
+The **Decision Simulator** illustrates the proposed levers. A historical replay combining **10% higher average order value**, **10% lower rider cost**, **20% lower fixed cost** and **₹10 more fee revenue per order** produces **+₹437,154.07** under the central pricing response. This is a hypothetical scenario for the pilot. [Scenario methodology](docs/SCENARIO_METHODOLOGY.md)
 
 ## Dashboard
 
-The [live dashboard](https://zippto-nightowl-wvte6ebe8u8qco4qlwohcd.streamlit.app/) has six pages.
-
-| Page | What you can review |
-| --- | --- |
-| Executive Overview | Night and day KPIs, the contribution waterfall and the city profitability ranking. |
-| Operations | Delivery volume, GMV, on-time delivery and contribution by city, complete IST week and daypart. Download city-week aggregates. |
-| Experiment | Free-delivery lift, confidence intervals and incremental economics on the original assignment population. |
-| Customer Retention | Pooled weekly cohorts, complete-window repeat rates, grouped order frequency and assignment effects. |
-| Decision Simulator | Compare the observed baseline with hypothetical changes to volume, basket value, costs, fees, demand response and refund treatment. |
-| Verified Answers and Data Quality | All 12 verified answers with summarized headings, expandable SQL, the cleaning waterfall and independent verification counts. Download the aggregate answers as CSV. |
-
-**Public filtering limits.** Operations allows either city, complete-week and daypart filters, or a network-hour view over the full launch window. Hourly contribution excludes fixed overhead. Store and calendar-day detail, partial weeks, experiment-group filtering in Operations, filtered buyer repeat and per-event time-to-repeat steps remain in the authorized local version. [Public dashboard scope](docs/PUBLIC_DASHBOARD.md)
-
 [![Executive Overview showing night and day KPIs and contribution](reports/dashboard_screenshots/01_executive.png)](reports/dashboard_screenshots/01_executive.png)
+
+<details>
+<summary>Customer Retention screenshot</summary>
 
 [![Customer Retention showing night-order frequency and cohort retention](reports/dashboard_screenshots/04_retention.png)](reports/dashboard_screenshots/04_retention.png)
 
-The screenshots come from the verified local build. [Authorized dashboard guide](docs/DASHBOARD_GUIDE.md)
+</details>
 
-## Architecture and workflow
+The screenshots show the verified local build. The [live dashboard](https://zippto-nightowl-wvte6ebe8u8qco4qlwohcd.streamlit.app/) uses the public aggregate build.
+
+| Page | What to review |
+| --- | --- |
+| Executive Overview | Night and day KPIs, contribution waterfall and city profitability ranking. |
+| Operations | Order volume, GMV, on-time delivery and contribution. Download city-week aggregates. |
+| Experiment | Free-delivery lift, confidence intervals and incremental economics on the original assignment population. |
+| Customer Retention | Pooled weekly cohorts, complete-window repeat rates, grouped order frequency and assignment effects. |
+| Decision Simulator | Compare the observed baseline with changes in volume, basket value, costs, fees, demand response and refund treatment. |
+| Verified Answers and Data Quality | All 12 verified answers, summarized question headings, expandable SQL, the cleaning waterfall and an aggregate CSV download. |
+
+**Public filtering limits.** Operations supports city, complete IST week and daypart filters. The hourly view covers the full network and launch window and excludes fixed overhead. Store and calendar-day detail, partial weeks, experiment-group filters in Operations, filtered buyer repeat and per-event time-to-repeat steps stay in the authorized local build. [Public dashboard scope](docs/PUBLIC_DASHBOARD.md) · [Authorized dashboard guide](docs/DASHBOARD_GUIDE.md)
+
+## Analytical methods and architecture
 
 ```mermaid
 flowchart TD
@@ -72,73 +81,59 @@ flowchart TD
     Comparison --> Output
 ```
 
-The pipeline verifies original SHA-256 hashes, audits and cleans the inputs, and builds the financial tables and eligible store-night ledger. It then executes the official SQL and checks it independently from the raw files. Experiment, retention and scenario models reuse the validated data. Streamlit reads the generated outputs locally. [Dataset inventory](docs/DATASET_INVENTORY.md) · [Processed data dictionary](docs/PROCESSED_DATA_DICTIONARY.md)
+- **Data quality.** Reconcile all **340,249** raw order rows, remove **3,702** surplus duplicates, exclude tests and preserve lineage. Standardize city names and convert timestamps to IST before applying the night window from **00:00 inclusive to 04:00 exclusive**. Keep cancellations and refunds separate and match refunds to their delivered parent orders. [Dataset inventory](docs/DATASET_INVENTORY.md) · [Processed data dictionary](docs/PROCESSED_DATA_DICTIONARY.md)
+- **Unit economics.** Compute merchandise revenue as `22% × (gross GMV − discount)`, add recorded delivery fees and deduct rider and packaging costs. Net GMV subtracts parent-linked refunds once. Contribution sensitivities vary refund accounting. The ledger charges **₹2,300 per eligible store-night**, including nights with zero orders. Hour and experiment-group filters use variable contribution because fixed overhead cannot be allocated defensibly to those groups. [Financial methodology](docs/FINANCIAL_METHODOLOGY.md)
+- **Retention.** Start weekly cohorts at the first observed night order. Require complete follow-up for fixed horizons and account for right-censoring in the time-to-second-order analysis. Keep assigned-user comparisons separate from descriptive results among buyers.
 
-## Analytical methods
+## Statistical rigor, validation and reproducibility
 
-### Data quality and cleaning
+The intent-to-treat analysis includes all **42,000 assigned users**, including non-buyers. Its primary outcome is delivered night orders per assigned user. The analysis checks baseline balance, uses Welch unequal-variance inference, and cross-checks uncertainty with a user-level bootstrap. Shared night overhead stays outside arm comparisons. [Experiment methodology](docs/EXPERIMENT_METHODOLOGY.md)
 
-Reconciliation accounts for all **340,249** raw order rows. Cleaning removes **3,702** surplus duplicates after comparing normalized records, excludes test orders and retains cancellations and refunds separately. Order times are converted to IST before applying the **00:00 inclusive to 04:00 exclusive** night window. Refund IDs are reconciled to their delivered parent orders, and source-row lineage is preserved. [Final validation](reports/FINAL_VALIDATION.md)
-
-### Unit economics
-
-Under the primary convention, merchandise revenue is `22% × (gross GMV − discount)`. Recorded delivery fees are added and rider and packaging costs deducted to obtain variable contribution. Net GMV subtracts parent-linked refunds once. The contribution model tests alternative refund adjustments separately.
-
-Night overhead is **₹2,300 per eligible store-night**. The ledger retains scheduled nights with zero orders and charges each eligible night once. Hour and experiment-group filters show variable contribution because those filters cannot defensibly allocate the fixed ledger. [Financial methodology](docs/FINANCIAL_METHODOLOGY.md)
-
-### A/B experiment
-
-The intent-to-treat analysis includes all **42,000** assigned users, including users who placed no orders. Night orders per assigned user are the primary outcome. The analysis checks baseline balance, estimates the treatment effect with unequal-variance inference, and cross-checks uncertainty with a user-level bootstrap. Shared night overhead stays outside the arm comparison. Exposure logs and the planned allocation ratio were unavailable. [Experiment methodology](docs/EXPERIMENT_METHODOLOGY.md) · [Experiment readout](reports/EXPERIMENT_READOUT.md)
-
-### Customer retention
-
-Weekly cohorts start with the first observed night order. Fixed-horizon repeat includes only buyers with enough follow-up. The time-to-second-order analysis accounts for right-censoring, and assigned-user comparisons are kept separate from descriptive results among buyers. The **78.80%** 28-day result counts **5,907 of 7,496** eligible buyers. [Final validation](reports/FINAL_VALIDATION.md)
-
-## City profitability and decision simulator
-
-The observed losses and break-even thresholds below use the primary contribution convention. Required volume assumes unchanged order economics.
-
-| City | Observed night contribution | Volume increase to break even | Next step |
-| --- | ---: | ---: | --- |
-| Bengaluru | −₹17,815.72 | 3.58% | Run a controlled pilot |
-| Mumbai | −₹84,421.58 | 19.60% | Test basket and rider-cost improvements |
-| Gurugram | −₹265,379.95 | 106.24% | Review avoidable costs and demand recapture |
-| Hyderabad | −₹263,896.17 | 105.02% | Apply the same cost and recapture checks |
-
-In **Decision Simulator**, vary volume, basket value, rider and fixed costs, delivery fees, pricing response, demand and refund assumptions. One **hypothetical** historical replay combines 10% higher average order value, 10% lower rider cost, 20% lower fixed cost and ₹10 more fee revenue per order. Under the central pricing response, modeled contribution reaches **+₹437,154.07**. Treat that as a pilot hypothesis. [CFO memo](reports/CFO_MEMO.md) · [Scenario methodology](docs/SCENARIO_METHODOLOGY.md)
-
-## Stack and repository structure
-
-**Python 3.12 · pandas · PyArrow · SQLite · NumPy · SciPy · Streamlit · Plotly · pytest**
-
-| Path | Contents |
+| Check | Evidence |
 | --- | --- |
-| [`app.py`](app.py) | Full dashboard for authorized local data |
-| [`streamlit_public.py`](streamlit_public.py) | Public aggregate dashboard and deployment entry point |
-| [`public_data/dashboard.json`](public_data/dashboard.json) | Reviewed aggregate inputs for the public entry point |
-| [`scripts/`](scripts/) | Auditing, data preparation, analytics, dashboard helpers and independent verification |
-| [`sql/`](sql/) | Executable queries for the 12 official answers |
-| [`tests/`](tests/) | Synthetic fixtures and dataset-backed integration tests |
-| [`docs/`](docs/) | Methodology, data inventory and dashboard guide |
-| [`reports/`](reports/) | Reviewed aggregate evidence and dashboard screenshots |
-| [`.github/workflows/`](.github/workflows/) | Dataset-free GitHub Actions workflow |
+| Original regression suite | **118 tests passed** using authorized inputs. |
+| Targeted dashboard check | **13 tests passed**. Nine were local dashboard tests already in the original suite, and four exercised the public dashboard. |
+| Independent verification | Raw-data reconstruction matched **12 answers**, **25 result rows** and **69 supporting checks**. It detected all **19 deliberate mutations**. |
+| Reproducible build | Two isolated builds matched **81 artifacts** byte for byte. The run used Windows, Python 3.12 and SQLite 3.49.1. |
+| Dataset-free CI | **68 synthetic tests** passed locally on the validated baseline. A hosted pass for `aad1127` was reported. [Workflow runs](https://github.com/Saranyanalluri/Zippto-NightOwl/actions/workflows/synthetic-tests.yml) |
+
+After building the authorized local outputs, run the commands below to reproduce the chart exports and checks. Set `CHROME_PATH` to a local Chromium executable if needed for PNG export and the isolated release check.
+
+```powershell
+python scripts/generate_visualizations.py
+python -m pytest -q -p no:cacheprovider
+python -m scripts.verify_release
+```
+
+[Local validation report](reports/FINAL_VALIDATION.md) · [Workflow definition](.github/workflows/synthetic-tests.yml)
+
+## Competition deliverables
+
+| Reviewer task | Where to look |
+| --- | --- |
+| Understand the recommendation | [CFO memo](reports/CFO_MEMO.md) for the decision, evidence and pilot gates. |
+| Explore the evidence | Open the [live dashboard](https://zippto-nightowl-wvte6ebe8u8qco4qlwohcd.streamlit.app/) and start with Executive Overview, then Experiment and Decision Simulator. |
+| Check the business answers | Open Verified Answers and Data Quality for the results and compare with the [12 executable SQL queries](sql/). |
+| Review the full submission | The **13-page final report** includes all **12 business answers**, the SQL appendix and the **one-page CFO memo**. The full audit, original answer pack and AI judgment record are supplied through the authorized competition channel. [Release inventory](RELEASE_NOTES.md) |
 
 ## Quick start
 
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)](#quick-start)
+
+Use Python 3.12 from the repository root.
+
 ### Public aggregate dashboard
 
-From the repository root with Python 3.12, install the pinned dependencies and run the public entry point. The bundled aggregates are sufficient for startup. [Public dashboard scope and deployment](docs/PUBLIC_DASHBOARD.md)
+The checkout contains the [aggregate bundle](public_data/dashboard.json) needed to start [the public entry point](streamlit_public.py). [Public deployment guide](docs/PUBLIC_DASHBOARD.md)
 
 ```powershell
 python -m pip install -r requirements.txt
 python -m streamlit run streamlit_public.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-### Authorized local dashboard and analysis
+### Authorized local dashboard
 
-1. Obtain the authorized **Zippto Night Owl v1.1** dataset from the India AI Open organizer or your competition workspace.
-2. Put the nine original dataset files in `zippto_night_owl_v1.1/` beside `app.py`. Put `Core requirements.txt` and `The 12 business questions.txt` in the repository root. The [inventory](docs/DATASET_INVENTORY.md) lists the filenames and expected hashes.
-3. Install the pinned dependencies and run the build commands below if the verified outputs are missing. With outputs already present, run only the final `streamlit run app.py` command. Stop the public instance first if it is using port 8501.
+Obtain the organizer’s Zippto Night Owl v1.1 dataset. Place the nine original files in `zippto_night_owl_v1.1/` beside `app.py`, with `Core requirements.txt` and `The 12 business questions.txt` at the repository root. Use the [inventory](docs/DATASET_INVENTORY.md) to check filenames and hashes. Build the outputs if they are missing. With verified outputs and dependencies already in place, run only the final command for [`app.py`](app.py). Stop the public instance first if it occupies port 8501.
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -153,42 +148,10 @@ python scripts/run_profitability.py
 python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-Open [the local dashboard](http://127.0.0.1:8501). The app works offline after setup. Generated databases and detailed results stay in the local workspace.
+Open [the local dashboard](http://127.0.0.1:8501). Both versions work offline once their dependencies and inputs are in place.
 
-## Reproduction and testing
+## Data privacy, limitations and stack
 
-After building the data, run the following from the repository root. Local Chromium is required for PNG export and the isolated release replay. Set `CHROME_PATH` if Chromium is outside its standard location. The exact-byte reference used Windows, Python 3.12 and SQLite 3.49.1.
-
-```powershell
-python scripts/generate_visualizations.py
-python -m pytest -q -p no:cacheprovider
-python -m scripts.verify_release
-```
-
-| Check | Evidence |
-| --- | --- |
-| Original full regression | **118 tests passed** using authorized inputs. |
-| Targeted dashboard check | **13 tests passed**, comprising nine local dashboard tests from the original suite and four public dashboard tests. These checks overlap the original count. |
-| Independent raw-data verification | **12 answers**, **25 result rows** and **69 supporting checks** matched. All **19 deliberate mutations** were detected. |
-| Reproducible build | Two isolated builds matched **81 artifacts** byte for byte. |
-| Dataset-free CI | The workflow command passed **68 synthetic tests** locally on the validated baseline. A hosted pass for `aad1127` was reported. [GitHub Actions workflow runs](https://github.com/Saranyanalluri/Zippto-NightOwl/actions/workflows/synthetic-tests.yml) |
-
-[Local validation report](reports/FINAL_VALIDATION.md) · [Workflow definition](.github/workflows/synthetic-tests.yml)
-
-## Competition deliverables
-
-The competition submission includes a **13-page final report**, all **12 verified business answers** with an executable SQL appendix, and a **one-page CFO memo**. The report and original answer pack are supplied through the authorized competition channel. The repository includes reviewed aggregate evidence and reproduction code.
-
-- **Data quality and unit economics** · regenerate the full audit locally and review the [financial methodology](docs/FINANCIAL_METHODOLOGY.md).
-- **SQL answers and experiment** · [12 query files](sql/) and the [experiment readout](reports/EXPERIMENT_READOUT.md). The build regenerates the official answer table.
-- **Dashboard and decision memo** · [dashboard guide](docs/DASHBOARD_GUIDE.md) and [editable CFO memo](reports/CFO_MEMO.md). The one-page PDF stays in the private submission.
-- **AI judgment** · the private review record describes AI-assisted work, verification and genuine corrections. [Release inventory](RELEASE_NOTES.md)
-
-## Limitations and data availability
-
-- Refund adjustments to contribution remain an accounting sensitivity. Experiment inference lacks exposure logs and a documented planned assignment ratio.
-- Within-study repeat is descriptive. The dataset has no post-promotion follow-up for estimating durable habits.
-- Scenario results depend on assumptions about demand, recapture and realizable cost savings. City losses alone do not establish savings from closure.
-- Supplied data, organizer briefs, row-level derivatives, analytical databases and the private package stay local. The supplied documentation contains no data redistribution grant. Links in methodology files to these inputs and generated reports resolve after local setup. [Assumptions](docs/ASSUMPTIONS.md)
-
-Competition problem and dataset attributed to **India AI Open 2026**, Round 2, Data Analyst (GenAI) Build, **Zippto Night Owl**.
+- **Data access.** The repository contains code and reviewed aggregate evidence. Supplied data, organizer briefs, row-level derivatives, analytical databases and the private submission stay within authorized access. The supplied documentation contains no redistribution grant. Methodology links to local inputs and generated results resolve after setup.
+- **Interpretation.** Refund adjustments remain an accounting sensitivity. Experiment inference lacks exposure logs and a documented planned allocation ratio. Within-study repeat is descriptive. City losses and hypothetical replays do not establish closure savings or future profitability. [Assumptions](docs/ASSUMPTIONS.md)
+- **Technology.** Python 3.12, pandas, PyArrow, SQLite, NumPy, SciPy, Streamlit, Plotly and pytest. Browse [build and verification scripts](scripts/), [tests](tests/), [methodology](docs/), [aggregate evidence](reports/) and [CI workflows](.github/workflows/).
